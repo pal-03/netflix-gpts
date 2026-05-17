@@ -1,73 +1,56 @@
-# notes
+# Netflix GPT
 
-- Create react app
-- Configure tailwindcss
-- Header
-- Routing of App
-- Login Form
-- Sign up Form
-- Form Validation
-- useRef Hook
-- Firebase Setup
-- Deploying our app to production
-- Create SignUp User Account
-- Implement Sign In user Api
-- Created Redux Store with userSlice
-- Implemented Sign out 
-- Update Profile
-- BugFix: Sign up user displayName and profile picture update
-- BugFix: if the user is not logged in Redirect /browse to Login Page and vice-versa
-- Unsubscibed to the onAuthStateChanged callback
-- Add hardcoded values to the constants file
-- Regiter TMDB API & create an app & get access token
-- Get Data from TMDB now playing movies list API
-- Custom Hook for Now Playing Movies
-- Create movieSlice
-- Update Store with movies Data
-- Planning for MainContauiner & secondary container
-- Fetch Data for Trailer Video
-- Update Store with Trailer Video Data
-- Embedded the Yotube video and make it autoplay and mute
-- Tailwind Classes to make Main Container look awesome
-- Build Secondary Component
-- Build Movie List
-- build Movie Card
-- TMDB Image CDN URL
-- Made the Browsre page amazing with Tailwind CSS
-- usePopularMovies Custom hook
-- GPT Search Page
-- GPT Search Bar
-- (BONUS) Multi-language Feature in our App)
-- Get Open AI Api Key 
-- Gpt Search API Call
-- fetched gptMoviesSuggestions from TMDB
-- created gptSlice added data
-- Resused Movie List component to make movie suggestion container
-- Memoization
-- Added .env file
-- Adding .env file to gitignore
-- Made our Site Responsive
+A React + Firebase movie browsing app with authentication, TMDB-powered movie sections, and an optional GPT-assisted movie search flow.
 
-# features
+## Live App
 
--Login/ Sign Up 
-    - Sign In/ SIgn Up form 
-    - redirect to Browse Page
+Deployed URL: `https://netflix-gpts.web.app`
 
-- Browse (only after authneiticated)
-    - Header
-    - Main movie
-        - Trailer in background 
-        - movie title and description 
-        - movie suggestion 
-            - movie lists (vertically scrollable)
+## Features
 
-- NetFlx Gpr
-    - Seacth Bar
-    - Movie Suggestions
+- Firebase email/password sign up and sign in
+- Protected browse page for authenticated users
+- Now playing, popular movies, and trailer playback from TMDB
+- Multi-language GPT search UI
+- Responsive layout built with Tailwind CSS
 
+## Local Setup
 
-# Project Setup
-- Before starting the project please add .env file and add TMDB and OPENAI KEY into it.
+1. Install dependencies:
 
-# have to add REACT_APP_ before the variable name to make it work in React app, otherwise it will not be accessible in the code. This is a convention in Create React App that environment variables that need to be accessed in the client-side code must be prefixed with REACT_APP_. By following this convention, we can ensure that our environment variables are properly loaded and accessible in our React application, allowing us to securely manage sensitive information like API keys without hardcoding them directly into our source code.
+```bash
+npm install
+```
+
+2. Create a `.env` file from `.env.example`.
+
+3. Start the app:
+
+```bash
+npm start
+```
+
+4. Build for production:
+
+```bash
+npm run build
+```
+
+## Environment Variables
+
+```bash
+REACT_APP_OPENAI_API_KEY=your_openai_api_key_here
+REACT_APP_ENABLE_BROWSER_OPENAI=false
+```
+
+`REACT_APP_ENABLE_BROWSER_OPENAI` is `false` by default because exposing an OpenAI key in a browser bundle is not safe for a public deployment. If you want GPT search locally, enable it only for local testing or move the OpenAI request behind a backend/API route.
+
+## Deployment
+
+This repo is configured for Firebase Hosting. Client-side routes are rewritten to `index.html`, so `/browse` and other React Router paths work correctly on refresh.
+
+Deploy command:
+
+```bash
+firebase deploy
+```

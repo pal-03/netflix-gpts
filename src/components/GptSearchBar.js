@@ -1,7 +1,7 @@
 import { useRef } from "react"; // we need to import useRef from react to create a reference to the search input field in the GptSearchBar component. This will allow us to access the value of the input field when the user submits their search query and use it to fetch movie suggestions from the OpenAI API.
 import { useDispatch, useSelector } from "react-redux";
 import lang from "../utils/languageConstants";
-import openai, { hasOpenAIKey } from "../utils/openai";
+import openai, { canUseBrowserOpenAI, hasOpenAIKey } from "../utils/openai";
 import {
   API_OPTIONS,
   OPENAI_MODEL,
@@ -49,11 +49,21 @@ const GptSearchBar = () => {
     }
 
     // before we make the API call to OpenAI, we will check if the OpenAI API key is available and if the openai instance is properly initialized. If either of these conditions is not met, we will dispatch the clearGptResults action to clear any previous GPT search results from the store and then dispatch the setGptError action with an error message indicating that the OpenAI API key is missing and instructing the user to add it to their .env file and restart the app. This check will help us avoid making a failed API call to OpenAI and provide clear feedback to the user about what they need to do to enable the GPT search functionality in our application.
-    if (!hasOpenAIKey || !openai) {
+    if (!hasOpenAIKey) {
       dispatch(clearGptResults());
       dispatch(
         setGptError(
-          "Missing REACT_APP_OPENAI_API_KEY. Add it to .env and restart the app."
+          "GPT search is not configured. Add an OpenAI key only for local testing or move the request to a backend."
+        )
+      );
+      return;
+    }
+
+    if (!canUseBrowserOpenAI || !openai) {
+      dispatch(clearGptResults());
+      dispatch(
+        setGptError(
+          "Browser-side OpenAI calls are disabled for safety. Set REACT_APP_ENABLE_BROWSER_OPENAI=true only for local testing."
         )
       );
       return;
